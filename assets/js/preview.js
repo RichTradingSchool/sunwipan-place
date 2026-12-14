@@ -30,9 +30,9 @@
     var gain = k.rank[b0] - k.rank[N - 1];
     var items = [
       { n: k.rank[N - 1] + '위', t: '지금 순위', on: true },
-      { n: (gain > 0 ? '▲' + gain : gain < 0 ? '▼' + (-gain) : '–'), t: '기간 동안 순위 변화' },
-      { n: '+' + (S.visitor[N - 1] - S.visitor[b0]), t: '방문자 리뷰 늘어남' },
-      { n: '+' + (S.save[N - 1] - S.save[b0]), t: '저장 늘어남' }
+      { n: (gain > 0 ? '▲' + gain : gain < 0 ? '▼' + (-gain) : '–'), t: '이 기간 순위 변화' },
+      { n: '+' + (S.visitor[N - 1] - S.visitor[b0]), t: '늘어난 방문자 리뷰' },
+      { n: '+' + (S.save[N - 1] - S.save[b0]), t: '늘어난 저장' }
     ];
     $('tally').innerHTML = items.map(function (it) {
       return '<div class="tally-item' + (it.on ? ' is-now' : '') + '"><b>' + it.n + '</b><span>' + it.t + '</span></div>';
@@ -75,13 +75,13 @@
     var lastX = x(vals.length - 1), lastY = y(vals[vals.length - 1]);
     var end = '<circle class="chart-end" cx="' + lastX.toFixed(1) + '" cy="' + lastY.toFixed(1) + '" r="6.5"/>' +
       '<text class="chart-now" x="' + (lastX + 12).toFixed(1) + '" y="' + (lastY + 5).toFixed(1) + '">' + vals[vals.length - 1] + '위</text>';
-    var summary = K.esc(k.name) + ' 최근 ' + st.days + '일 순위 흐름, ' + vals[0] + '위에서 ' + vals[vals.length - 1] + '위';
+    var summary = K.esc(k.name) + ' 최근 ' + st.days + '일 순위 변화, ' + vals[0] + '위에서 ' + vals[vals.length - 1] + '위';
 
     box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + summary + '">' + g + xl +
       '<line class="chart-guide" id="hover-line" x1="0" x2="0" y1="' + m.t + '" y2="' + (H - m.b) + '"/>' +
       '<path class="chart-line" d="' + d + '"/>' + dots + end + '</svg><div class="tip" id="tip"></div>';
     geo = { W: W, m: m, innerW: innerW, n: vals.length, x: x, y: y, s: s, k: k };
-    $('chart-title').textContent = k.name + ' · 최근 ' + st.days + '일 순위 흐름';
+    $('chart-title').textContent = k.name + ' · 최근 ' + st.days + '일 순위 변화';
   }
   function hover(ev) {
     if (!geo) return;
@@ -128,10 +128,10 @@
         cell(S.blog, i, 5) + cell(S.visitor, i, 8) + cell(S.save, i, 10) +
         '<td>' + K.nf(K.volumeOn(k, i)) + '</td>' + cell(k.shops, i, 5) + '</tr>';
     }
-    $('log-body').innerHTML = rows || '<tr><td colspan="8">이 기간에는 크게 움직인 날이 없습니다.</td></tr>';
+    $('log-body').innerHTML = rows || '<tr><td colspan="8">이 기간에는 크게 움직인 날이 없어요.</td></tr>';
     $('log-count').textContent = st.moves
-      ? '크게 움직인 날 ' + shown + '일만 보고 있습니다 (' + BIG + '칸 이상)'
-      : st.days + '일 중 ' + big + '일은 ' + BIG + '칸 이상 움직였습니다. 연한 초록 줄이 그날입니다.';
+      ? '크게 움직인 날 ' + shown + '일만 보여 줘요 (' + BIG + '계단 이상)'
+      : st.days + '일 중 ' + big + '일은 ' + BIG + '계단 이상 움직였어요. 초록색으로 칠한 날이에요.';
   }
 
   function all() { renderTabs(); renderTally(); renderChart(); renderTable(); }

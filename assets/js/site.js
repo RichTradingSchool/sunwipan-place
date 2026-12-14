@@ -68,7 +68,7 @@
     if (!f || !f.matches || !f.matches('form[data-demo]')) return;
     e.preventDefault();
     if (f.reset) f.reset();
-    toast(f.getAttribute('data-demo') || '구경판: 입력은 저장되지 않습니다.');
+    toast(f.getAttribute('data-demo') || '시안이라서 입력한 내용은 저장되지 않아요.');
   });
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-blocked]');
@@ -102,7 +102,7 @@
     var gain = k0.rank[0] - k0.rank[N - 1];
     h += '<div class="board-now"><div class="rank-tile fig">' + k0.rank[N - 1] + '</div>' +
       '<p><strong>오늘 ' + k0.rank[N - 1] + '위</strong>' + (N - 1) + '일 전 ' + k0.rank[0] + '위에서 ' +
-      (gain >= 0 ? gain + '칸 올랐습니다' : (-gain) + '칸 내려왔습니다') + '</p></div>';
+      (gain >= 0 ? gain + '계단 올랐어요' : (-gain) + '계단 내려왔어요') + '</p></div>';
     h += '<ul class="board-rows">';
     for (var i = N - 1; i >= N - 5; i--) {
       h += '<li><span class="d">' + md(dateOf(i)) + '</span><span class="r">' + k0.rank[i] + '위</span>' +
@@ -118,9 +118,9 @@
     }
     var d = 'M' + pts.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L');
     var last = pts[pts.length - 1];
-    h += '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="최근 30일 순위 흐름, ' +
-      k0.rank[0] + '위에서 ' + k0.rank[N - 1] + '위로 올랐음"><path d="' + d + '"/><circle cx="' + (+last[0] - 2) + '" cy="' + last[1] + '" r="3.6"/></svg>';
-    h += '<div class="board-foot">지어낸 예시 자료 · 위로 갈수록 높은 순위</div>';
+    h += '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="최근 30일 순위 변화, ' +
+      k0.rank[0] + '위에서 ' + k0.rank[N - 1] + '위로 올랐어요"><path d="' + d + '"/><circle cx="' + (+last[0] - 2) + '" cy="' + last[1] + '" r="3.6"/></svg>';
+    h += '<div class="board-foot">지어낸 예시 · 선이 위쪽일수록 높은 순위</div>';
     board.innerHTML = h;
   }
 

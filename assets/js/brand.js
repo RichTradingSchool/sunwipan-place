@@ -6,7 +6,7 @@
    ───────────────────────────────────────────────────────────── */
 window.BRAND = {
   name: '순위판',                                   // 서비스 이름(임시)
-  tagline: '동네 가게의 검색 순위를 하루 단위로 모아 보는 표',   // 한 줄 소개
+  tagline: '날짜별로 보는 우리 가게 지도 검색 순위',   // 한 줄 소개
   accent: 1,                                        // 이름에서 초록 칸에 담을 글자 번호(0부터). '순위판'이면 1 = '위'. -1 이면 칸 없음
   field: '#14d05f',                                 // 로고 칸 색
   ink: '#07130b'                                    // 칸 안 글자 색
@@ -84,7 +84,7 @@ window.BRAND = {
     for (i = 0; i < nodes.length; i++) nodes[i].textContent = B.tagline;
     var t = document.querySelector('title[data-title]');
     if (t) document.title = t.getAttribute('data-title').replace('{name}', B.name);
-    setContent('meta[name="description"]', B.tagline + ' — 구경용 시안(실제 서비스 아님)');
+    setContent('meta[name="description"]', B.tagline + '. 구경용 시안(실제 서비스 아님)');
     setContent('meta[property="og:title"]', B.name + ' · 구경용 시안');
     var link = document.querySelector('link[rel~="icon"]');
     if (link) { link.setAttribute('href', faviconHref()); link.setAttribute('type', 'image/svg+xml'); }

@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-title="미리보기 · {name} · 구경용 시안">미리보기 · 순위판 · 구경용 시안</title>
-<meta name="description" content="동네 가게의 검색 순위를 하루 단위로 모아 보는 표 — 구경용 시안(실제 서비스 아님)">
+<meta name="description" content="날짜별로 보는 우리 가게 지도 검색 순위. 구경용 시안(실제 서비스 아님)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="순위판 · 구경용 시안">
 <meta name="theme-color" content="#14d05f">
@@ -15,7 +15,7 @@
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<div class="draft-strip" role="note"><i></i><b>구경용 시안(실제 서비스 아님)</b> · 화면의 가게와 숫자는 모두 지어낸 예시이고, 입력은 저장되지 않습니다.</div>
+<div class="draft-strip" role="note"><i></i><b>구경용 시안(실제 서비스 아님)</b> · 가게와 숫자는 전부 지어낸 예시고 입력한 내용은 저장되지 않아요.</div>
 
 <header class="topbar">
   <div class="wrap bar-in">
@@ -37,16 +37,16 @@
       <div class="band-top">
         <div>
           <h1>날짜별 순위 표 <span class="tag-ex">예시</span></h1>
-          <p class="when"><b>예시 버거집</b>(망원동)의 최근 30일입니다. 가게와 숫자는 모두 지어낸 값이에요.</p>
+          <p class="when">망원동 <b>예시 버거집</b>의 최근 30일 순위예요. 가게도 숫자도 지어낸 거예요.</p>
         </div>
         <div class="tally" id="tally" aria-live="polite"></div>
       </div>
-      <form class="reg-bar" data-demo="구경판: 입력은 저장되지 않습니다. 아래는 늘 같은 예시 자료입니다." autocomplete="off">
+      <form class="reg-bar" data-demo="시안이라서 입력한 내용은 저장되지 않아요. 아래 표는 늘 같은 예시예요." autocomplete="off">
         <label>가게 이름<input type="text" placeholder="예: 예시 버거집" autocomplete="off"></label>
         <label>검색어<input type="text" placeholder="예: 망원 수제버거" autocomplete="off"></label>
         <button type="submit">순위 보기</button>
       </form>
-      <p class="band-foot">구경판: 입력은 저장되지 않습니다. 위쪽 숫자와 아래 표는 모두 예시 자료예요.</p>
+      <p class="band-foot">여기에 적은 내용은 저장되지 않아요. 위 숫자와 아래 표는 모두 예시예요.</p>
     </div>
   </section>
 
@@ -61,19 +61,19 @@
       </div>
       <label class="check-line"><input type="checkbox" id="only-moves"> 크게 움직인 날만 보기</label>
       <span class="spacer"></span>
-      <button class="tap tap-line" type="button" data-blocked="구경판: 내려받기는 지원하지 않습니다."><span class="ic" data-icon="download"></span>표 내려받기</button>
+      <button class="tap tap-line" type="button" data-blocked="시안이라서 내려받기는 안 돼요."><span class="ic" data-icon="download"></span>표 내려받기</button>
     </div>
 
     <div class="panel" id="view" role="tabpanel">
       <h2 id="chart-title"></h2>
-      <p class="sub">위쪽일수록 높은 순위입니다. 점이 찍힌 날은 3칸 이상 움직인 날이고, 선 위에 마우스를 올리거나 손가락으로 누르면 그날 값이 보입니다.</p>
+      <p class="sub">선이 위쪽일수록 순위가 높아요. 점이 찍힌 날은 순위가 3계단 이상 바뀐 날이에요. 선에 마우스를 올리거나 손가락으로 누르면 그날 숫자가 떠요.</p>
       <div class="chart-box" id="chart"></div>
     </div>
 
     <div class="log-wrap">
-      <h2>날짜별 기록 <span class="tag-ex">예시</span></h2>
-      <p class="scroll-hint">표를 옆으로 밀면 리뷰, 저장, 검색량, 업체 수 칸이 이어서 보입니다.</p>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="날짜별 기록 표, 좁은 화면에서는 가로로 밀어서 봅니다">
+      <h2>날짜별 숫자 <span class="tag-ex">예시</span></h2>
+      <p class="scroll-hint">표를 옆으로 밀면 리뷰, 저장, 검색량, 업체 수가 이어서 나와요.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="날짜별 숫자 표, 좁은 화면에서는 옆으로 밀어서 볼 수 있어요">
         <table class="log">
           <thead>
             <tr>
@@ -92,7 +92,7 @@
       </div>
       <div class="after-log">
         <span id="log-count"></span>
-        <span>숫자 아래 작은 +표시는 그날 늘어난 양이고, 초록 굵은 글씨는 평소보다 크게 늘어난 날입니다.</span>
+        <span>숫자 아래 작은 +는 그날 늘어난 개수예요. 초록색 굵은 글씨면 평소보다 많이 늘어난 날이고요.</span>
       </div>
     </div>
   </div>
@@ -102,7 +102,7 @@
   <div class="wrap">
     <div class="foot-top">
       <a class="wordmark" href="../index.html" data-brand-logo>순위판</a>
-      <p data-brand="tagline">동네 가게의 검색 순위를 하루 단위로 모아 보는 표</p>
+      <p data-brand="tagline">날짜별로 보는 우리 가게 지도 검색 순위</p>
     </div>
     <nav class="foot-links" aria-label="바닥 메뉴">
       <a href="../index.html">소개</a>
@@ -110,7 +110,7 @@
       <a href="../guide/index.html">읽는 법</a>
       <a href="../about/index.html">시안 안내</a>
     </nav>
-    <p class="foot-note"><b>구경용 시안(실제 서비스 아님)</b> · 화면의 가게와 숫자는 모두 지어낸 예시이고, 입력한 내용은 저장되거나 전송되지 않습니다. 이 화면은 검색 엔진에 올라가지 않도록 설정되어 있습니다.</p>
+    <p class="foot-note"><b>구경용 시안(실제 서비스 아님)</b> · 가게와 숫자는 전부 지어낸 예시입니다. 입력한 내용은 저장하지도 전송하지도 않고 이 화면은 검색 결과에도 나오지 않게 해 두었습니다.</p>
   </div>
 </footer>
 
